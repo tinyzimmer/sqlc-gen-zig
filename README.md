@@ -43,6 +43,8 @@ inflection_exclude_table_names: []
 query_parameter_limit: 3
 # Mark the raw query string constants as public
 public_query_strings: false
+# Generate jsonStringify methods that omit generator-owned fields such as __allocator
+emit_json_stringify: false
 # Set to true to not have the Querier store an internal allocator. Each query
 # method will take an allocator as a parameter instead.
 unmanaged_allocations: false
