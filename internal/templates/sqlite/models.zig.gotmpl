@@ -36,5 +36,16 @@ pub const {{ $model.StructName }} = struct {
         {{- end }}
     }
     {{- end }}
+    {{- if $conf.EmitJSONStringify }}
+    {{- "\n" }}
+    pub fn jsonStringify(self: @This(), writer: anytype) !void {
+        try writer.beginObject();
+        {{- range $field := $model.Fields }}
+        try writer.objectField("{{ $field.Name }}");
+        try writer.write(self.{{ $field.Name }});
+        {{- end }}
+        try writer.endObject();
+    }
+    {{- end }}
 };
 {{ end }}

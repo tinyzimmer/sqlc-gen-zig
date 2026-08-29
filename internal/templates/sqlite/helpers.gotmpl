@@ -75,12 +75,12 @@ return row_{{ $query.Ret.Field.Name }};
 {{- define "scanManyQueryAlloc" -}}
 {{- $query := .Query -}}
 {{- $conf := .Config -}}
-var out = std.ArrayList({{ queryReturnType $query }}).init(allocator);
-defer out.deinit();
+var out: std.ArrayList({{ queryReturnType $query }}) = .empty;
+defer out.deinit(allocator);
 while (rows.next()) |row| {
     {{- include "scanRowAlloc" $query | indent 4 -}}
     {{- if $query.Ret.Struct }}
-    try out.append(.{
+    try out.append(allocator, .{
         {{- if hasNonScalarFields $query.Ret.Struct }}
         .__allocator = allocator,
         {{- end }}
@@ -89,14 +89,14 @@ while (rows.next()) |row| {
         {{- end }}
     });
     {{- else }}
-    try out.append(row_{{ $query.Ret.Field.Name }});
+    try out.append(allocator, row_{{ $query.Ret.Field.Name }});
     {{- end }}
 }
 if (rows.err) |err| {
     return err;
 }
 {{- "\n" }}
-return try out.toOwnedSlice();
+return try out.toOwnedSlice(allocator);
 {{- end -}}
 
 {{/* Scans a single row in a Query */}}

@@ -20,6 +20,7 @@ type Config struct {
 	UnmanagedAllocations        bool     `json:"unmanaged_allocations"`
 	UseContext                  bool     `json:"use_context"`
 	PGErrorUnions               bool     `json:"pg_error_unions"`
+	EmitJSONStringify           bool     `json:"emit_json_stringify"`
 }
 
 func (c *Config) Default(req *plugin.GenerateRequest) {
